@@ -1,0 +1,14 @@
+# --- Secrets / lokale Deployment-Konfiguration ---------------------------
+# Die SFTP-Konfiguration enthält ein Klartext-Passwort und darf NIEMALS
+# in ein (öffentliches) Repository gelangen.
+.vscode/
+**/sftp.json
+
+# --- Betriebssystem-Artefakte --------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Editor / Tooling ----------------------------------------------------
+*.log
+.idea/

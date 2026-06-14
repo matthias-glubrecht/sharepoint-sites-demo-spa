@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SharePoint Sites Demo · glubrecht.net</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>SharePoint Sites Demo</h1>
+    <p>
+      Statische Single-Page-App auf <code>glubrecht.net</code> ·
+      Auth via <a href="https://learn.microsoft.com/entra/identity-platform/" target="_blank" rel="noopener">Microsoft Entra ID</a> ·
+      Daten aus <a href="https://learn.microsoft.com/graph/" target="_blank" rel="noopener">Microsoft Graph</a>
+    </p>
+    <p class="meta">
+      Kein Client-Secret · Browser-Auth (OAuth2 Auth-Code-Flow + PKCE) · App-Type: SPA · Multi-Tenant
+    </p>
+  </header>
+
+  <main>
+    <section id="auth">
+      <h2>1. Anmelden</h2>
+      <p>
+        Login mit einem Work-/School-Account aus einem beliebigen Microsoft-365-Tenant.
+        Benötigt nur <code>User.Read</code> &mdash; jeder Endanwender kann selbst konsentieren.
+      </p>
+      <p>
+        <button id="signin" type="button">Sign in mit Work/School-Account</button>
+        <button id="signout" type="button" hidden>Sign out</button>
+      </p>
+      <div id="user-info" hidden>
+        <p><strong id="user-name"></strong> &middot; <span id="user-upn"></span></p>
+        <p>Tenant-Id: <code id="user-tenant"></code></p>
+      </div>
+    </section>
+
+    <section id="sites" hidden>
+      <h2>2. Sitecollections laden</h2>
+      <p>
+        Holt ein Token f&uuml;r <code>Sites.Read.All</code> und ruft
+        <code>GET https://graph.microsoft.com/v1.0/sites?search=*</code> auf.
+        Diese Permission ist <strong>Admin-Consent-pflichtig</strong> &mdash; ein normaler User
+        in einem fremden Tenant sieht hier ggf. die Meldung
+        &bdquo;Approval required&ldquo;. Genau das ist der didaktische Punkt.
+      </p>
+      <p>
+        <button id="load-sites" type="button">Sitecollections laden (Sites.Read.All)</button>
+      </p>
+      <p id="sites-status"></p>
+      <table id="sites-table" hidden>
+        <thead>
+          <tr>
+            <th scope="col">Titel</th>
+            <th scope="col">URL</th>
+          </tr>
+        </thead>
+        <tbody id="sites-list"></tbody>
+      </table>
+      <details id="admin-consent-help" hidden>
+        <summary>Admin-Consent erforderlich? &mdash; Link zum Weitergeben an den Tenant-Admin</summary>
+        <p>
+          Der Tenant-Admin kann die Permission &uuml;ber folgende URL einmalig f&uuml;r den gesamten Tenant freigeben:
+        </p>
+        <pre><code id="admin-consent-url"></code></pre>
+      </details>
+    </section>
+
+    <section id="log-section">
+      <h2>Log</h2>
+      <pre id="log-output"></pre>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      Quelltext lokal in <code>c:\source\glubrecht.net\Demo-SPA\</code> &middot;
+      Begleitend zum Workshop <em>Developer Workshop: Azure &amp; Microsoft 365</em>
+    </p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@azure/msal-browser@3/lib/msal-browser.min.js"
+          crossorigin="anonymous"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
